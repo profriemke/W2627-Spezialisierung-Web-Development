@@ -17,11 +17,10 @@
     <script>
         let summand1 = document.getElementById('summand1')
         let summand2 = document.getElementById('summand2')
-        summand1.value=2222222
+        let result = document.getElementById('result')
+
 
         function calc(){
-            
-            let result = document.getElementById('result')
             let sum = parseInt(summand1.value) + parseInt(summand2.value)
             result.innerText = sum
         } 
