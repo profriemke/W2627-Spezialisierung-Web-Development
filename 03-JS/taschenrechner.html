@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .rahmen {
+            width: 200px;
+            height: 300px;
+            background-color: cornflowerblue;
+            border-radius: 10px;
+            padding: 5px;
+            gap: 20px;
+        }
+
+        .display {
+            width: 160px;
+            height: 60px;
+            margin: 20px;
+            background-color: rgb(193, 209, 238);
+            border-radius: 10px;
+            border-color: rgb(52, 116, 234);
+            grid-column: span 4;
+
+        }
+
+        #keyboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr 1fr;
+            width: 160px;
+            height: 100px;
+            background-color: cornflowerblue;
+            padding: 20px;
+        }
+
+        button {
+            height: 40px;
+            background-color: rgb(203, 217, 244);
+            border-color: rgb(82, 136, 236);
+            border-radius: 5px;
+
+        }
+
+        #result {
+            padding: 20px;
+            text-align: end;
+        }
+
+        button:hover {
+            background-color: rgb(145, 174, 229);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="rahmen">
+        <div class="display">
+            <div id="result">0</div>
+        </div>
+        <div id="keyboard">
+            <button id="7">7</button>
+            <button id="8">8</button>
+            <button id="9">9</button>
+            <button id="kmult">x</button>
+            <button id="4">4</button>
+            <button id="5">5</button>
+            <button id="6">6</button>
+            <button id="kminus">-</button>
+            <button id="1">1</button>
+            <button id="2">2</button>
+            <button id="3">3</button>
+            <button id="kplus">+</button>
+            <button id="kac">ac</button>
+            <button id="0">0</button>
+            <button id="keq">=</button>
+            <button id="kdiv">/</button>
+        </div>
+    </div>
+    <script>
+        let zahl1 = 0
+        let zahl2 = 0
+        let operand = ''
+
+        let zustand = 'eingabe_zahl1'
+
+        const keyboard = document.getElementById('keyboard')
+        const result = document.getElementById('result')
+
+        keyboard.addEventListener('click', (e) => {
+            console.log(e.target.id)
+            
+            if (e.target.id === 'kac') {
+                zahl1 = 0
+                zahl2 = 0
+                operand = ''
+                zustand = 'eingabe_zahl1'
+                result.innerText = '0'
+                return
+            }
+
+            if (zustand === 'eingabe_zahl1') {
+                // Zustand: Eingabe erste Zahl oder Operand
+                if (e.target.id === 'kplus' || e.target.id === 'kminus' ||
+                    e.target.id === 'kdiv' || e.target.id === 'kmult') {
+                    // Operand ausgewählt
+                    operand = e.target.id
+                    zustand = 'eingabe_zahl2'
+                    result.innerText = ''
+                    return // Verarbeitung beenden
+                }
+                if (zahl1 === 0) {
+                    // Eingabe Zahl bei Anzeige 0
+                    zahl1 = parseInt(e.target.id)
+                    result.innerText = zahl1
+                } else {
+                    // Eingabe Zahl bei vorhandenen Ziffern
+                    zahl1 = parseInt(zahl1 + e.target.id)
+                    result.innerText = zahl1
+                }
+            }
+
+            if (zustand === 'eingabe_zahl2') {
+                // Zustand: Eingabe zweite Zahl und Ergebnis
+                if (e.target.id == 'keq') {
+                    switch (operand) {
+                        case 'kplus':
+                            result.innerText = zahl1 + zahl2
+                            break
+                        case 'kminus':
+                            result.innerText = zahl1 - zahl2
+                            break
+                        case 'kmult':
+                            result.innerText = zahl1 * zahl2
+                            break
+                        case 'kdiv':
+                            if (zahl2 == 0) {
+                                result.innerText = 'Division durch 0'
+                                return
+                            }
+                            result.innerText = zahl1 / zahl2
+                            break
+                    }
+                    return
+                }
+
+
+                if (zahl2 === 0) {
+                    // Eingabe Zahl bei Anzeige 0
+                    zahl2 = parseInt(e.target.id)
+                    result.innerText = zahl2
+                } else {
+                    // Eingabe Zahl bei vorhandenen Ziffern
+                    zahl2 = parseInt(zahl2 + e.target.id)
+                    result.innerText = zahl2
+                }
+            }
+        })
+
+    </script>
+</body>
+
+</html>
